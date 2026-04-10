@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigos Kebab 2 - Auténtico Sabor Turco en Madrid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D4A853;
+            --primary-dark: #B8923E;
+            --secondary: #1A1A1A;
+            --accent: #C41E3A;
+            --light: #F5F5F0;
+            --text: #2C2C2C;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/6269f5cde4c3ee3ea5a1f4bcd3435c386be444f0.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+            font-size: 0.6em;
+            font-weight: 700;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .hero-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 168, 83, 0.4);
+            background: var(--primary-dark);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Menus Section */
+        .menu-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary);
+            color: var(--secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+
+        .badge.combo {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Individual Items Section */
+        .individual-section {
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+        }
+
+        /* Combos Section */
+        .combos-section {
+            background: var(--secondary);
+            color: white;
+            border-radius: 20px;
+        }
+
+        .combos-section .section-title {
+            color: white;
+        }
+
+        .combos-section .section-title::after {
+            background: var(--primary);
+        }
+
+        .combos-section .menu-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .combos-section .menu-item h3 {
+            color: white;
+        }
+
+        .combos-section .menu-item p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Info Section */
+        .info-section {
+            background: var(--secondary);
+            color: white;
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .info-card p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        .hours-highlight {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f0f;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-section {
+                padding: 2rem 1rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Amigos Kebab 2</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menus">Menús</a></li>
+                <li><a href="#individual">Platos</a></li>
+                <li><a href="#combos">Combos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Amigos Kebab 2 <span>Sabor Auténtico</span></h1>
+            <p class="hero-subtitle">Tradición Turca en el Corazón de Madrid</p>
+            <a href="#menus" class="cta-button">Ver Menú</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </section>
+
+    <!-- Menús Section -->
+    <section id="menus">
+        <div class="menu-section">
+            <h2 class="section-title">Nuestros Menús</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/2dc7633c5842629745fe5c27944b829c4ab7484e.jpg" alt="Menú Box Kebab" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Box Kebab</h3>
+                            <span class="price">6,50€</span>
+                        </div>
+                        <p>Carne de kebab con ración de patatas, ensalada y pan. La opción perfecta para comer rápido y sabroso.</p>
+                        <span class="badge">Popular</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.jocooks.com/ba3a6fd1af31d38da27b62b21fb940afc02aae79.jpg" alt="Menú Kebab" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Kebab</h3>
+                            <span class="price">9,50€</span>
+                        </div>
+                        <p>Kebab completo con carne de ternera o pollo, verduras frescas, salsa y acompañamiento.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/chefoodrevolution.com/dcac57a1b2f181cd93f98762a79032eea00c5b72.jpg" alt="Menú Durum" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Durum</h3>
+                            <span class="price">10,00€</span>
+                        </div>
+                        <p>Wrap de kebab en pan plano tradicional, relleno de carne, verduras y salsas especiales.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/57d2a54c854cd279f4c64f06aca1171bb6e26c42.jpg" alt="Menú Plato" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Plato</h3>
+                            <span class="price">10,50€</span>
+                        </div>
+                        <p>Generosa ración de carne de kebab servida en plato con patatas, ensalada y salsas.</p>
+                        <span class="badge">Más Completo</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.giverecipe.com/44c89de868c20d4bef8af88c40d83626e9e43476.jpg" alt="Menú Alitas" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Alitas de Pollo</h3>
+                            <span class="price">8,00€</span>
+                        </div>
+                        <p>6 alitas de pollo crujientes con ración de patatas y salsa a elegir.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/playswellwithbutter.com/58a0247a16ca3c9d3dd5cebaea2ced4e14440403.jpg" alt="Menú Falafel" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Menú Finger de Pollo</h3>
+                            <span class="price">7,80€</span>
+                        </div>
+                        <p>Deliciosos fingers de pollo empanados con patatas y salsa.</p>
+                        <span class="badge">Kids Friendly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platos Individuales -->
+    <section id="individual" class="individual-section">
+        <div class="menu-section">
+            <h2 class="section-title">Platos Individuales</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.jocooks.com/ba3a6fd1af31d38da27b62b21fb940afc02aae79.jpg" alt="Sólo Kebab" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Sólo Kebab</h3>
+                            <span class="price">7,99€</span>
+                        </div>
+                        <p>Pan pita relleno de carne de ternera o pollo, lechuga, tomate, cebolla y salsa yogur.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/chefoodrevolution.com/dcac57a1b2f181cd93f98762a79032eea00c5b72.jpg" alt="Sólo Durum" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Sólo Durum</h3>
+                            <span class="price">10,99€</span>
+                        </div>
+                        <p>Wrap grande con carne de kebab, verduras frescas y salsa de ajo o picante.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/2dc7633c5842629745fe5c27944b829c4ab7484e.jpg" alt="Ración de Carne" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Ración de Carne</h3>
+                            <span class="price">5,49€</span>
+                        </div>
+                        <p>Carne laminada de pollo, ternera o mixto con salsa a elegir. Individual.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/0840955d747e3a02b790373409390a97b5b4311e.jpg" alt="Falafel" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Falafel (6 unidades)</h3>
+                            <span class="price">4,50€</span>
+                        </div>
+                        <p>Croquetas de garbanzos y especias árabes, fritas hasta quedar crujientes.</p>
+                        <span class="badge">Vegetariano</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://kimi-web-img.moonshot.cn/img/playswellwithbutter.com/58a0247a16ca3c9d3dd5cebaea2ced4e14440403.jpg" alt="Palitos de Queso" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Palitos de Queso (5 uds)</h3>
+                            <span class="price">4,00€</span>
+                        </div>
+                        <p>Queso mozzarella empanado y frito, servido con salsa dulce o picante.</p>
+                    </div>
+                </div
